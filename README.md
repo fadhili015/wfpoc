@@ -1,6 +1,6 @@
 # Proofs of concept
 
-For use only against equipment you own or are authorised to test. Scripts 05 and 06 reboot the access point.
+For use only against equipment you own or are authorised to test. `06_msg4_null_deref_crash.py` reboots the access point.
 
 ## Requirements
 
@@ -21,9 +21,9 @@ sudo python3 run.py
 
 `run.py` lists the networks heard on the current channel, lets you select one, and offers the scripts that apply to
 it. Where a script needs a real client it prompts ("connect a device now", "disconnect it") and detects the client
-from the air. The two crash scripts ask for a typed confirmation. `--scan-only` lists networks and transmits nothing.
+from the air. The crash script asks for a typed confirmation. `--scan-only` lists networks and transmits nothing.
 
-Every script can also be run directly. Each has `--help` with the frame sequence and the expected result, and
+Every numbered over-the-air proof can also be run directly. Each has `--help` with the frame sequence and the expected result, and
 `--dry-run`, which prints the frames and transmits nothing. All frames are addressed to the BSSID given on the
 command line (in 02 also to the `--clock-bssid` network, if one is given); the injector refuses anything else and refuses broadcast destinations.
 
@@ -36,7 +36,6 @@ command line (in 02 also to the `--clock-bssid` network, if one is given); the i
 | `02_zero_pmk_wps_path.py --four-address VICTIM` | a 4-address frame from that session removes another client | a connected client to remove | no |
 | `03_stale_sae_zero_pmk.py` | a WPA3 client's earlier login is reused after it left | MAC address of a client that logged in earlier and is not connected | no |
 | `04_preauth_plaintext_data.py` | unencrypted data is accepted before the handshake | a network with WPA2-PSK enabled | no |
-| `05_owe_null_deref_crash.py` | NULL pointer dereference from an OWE request | `--confirm-crash` | **yes** |
 | `06_msg4_null_deref_crash.py` | NULL pointer dereference from a message 3 sent to the AP | a network with WPA2-PSK enabled, `--confirm-crash` | **yes** |
 | `07_auth_frame_client_removal.py` | one Authentication frame removes a connected client | a connected client to remove | no |
 | `08_four_address_client_removal.py` | one 4-address frame from a sender without a key removes a connected client | a connected client to remove | no |
